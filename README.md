@@ -4,7 +4,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 + MongoDB Atlas (Mongoose
 
 ## 1. Local setup
 ```bash
-npm install --legacy-peer-deps
+npm install
 cp .env.example .env.local      # fill in the values
 npm run seed                    # services, page content, settings (safe to re-run)
 npm run create-admin            # creates admin from ADMIN_EMAIL / ADMIN_INITIAL_PASSWORD
@@ -38,7 +38,7 @@ Never commit real credentials. `.env*` is git-ignored except `.env.example`.
 ## 5. Deploy to Vercel
 1. Push to GitHub and import the repo in Vercel.
 2. Add `MONGODB_URI`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL` in Project > Settings > Environment Variables.
-3. Install command: `npm install --legacy-peer-deps`. Deploy.
+3. Deploy (default install command works).
 4. Run `npm run seed` and `npm run create-admin` once from your machine against the production database.
 
 The site still renders without a database (it falls back to the default content), but forms and admin need MongoDB.
