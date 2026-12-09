@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { CalendarCheck, CalendarDays, ClipboardList, PhoneCall, ScanSearch, Sparkles, SlidersHorizontal, UserCheck } from "lucide-react";
+import { ArrowRight, CalendarCheck, CalendarDays, ClipboardList, PhoneCall, ScanSearch, Sparkles, SlidersHorizontal, UserCheck } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
 import { SafeImage } from "@/components/shared/safe-image";
 import { SectionHeading } from "@/components/shared/page-hero";
 import { toTelHref } from "@/lib/phone";
+import { SITE } from "@/config/site";
 
 export function TrustBanner() {
   const items = [
@@ -36,9 +37,9 @@ export function TrustBanner() {
 
 export function HowItWorks() {
   const steps = [
-    { n: "01", icon: ClipboardList, t: "Request a Service", d: "Choose your cleaning needs and submit an appointment request." },
-    { n: "02", icon: PhoneCall, t: "Receive Confirmation", d: "We contact you to discuss your requirements, pricing, and availability." },
-    { n: "03", icon: Sparkles, t: "Enjoy Your Clean Space", d: "Receive your scheduled cleaning service based on the agreed arrangements." },
+    { n: "01", icon: ClipboardList, t: "Request a Service", d: "Choose your cleaning needs and submit an appointment request.", href: "/booking", cta: "Request now" },
+    { n: "02", icon: PhoneCall, t: "Receive Confirmation", d: "We contact you to discuss your requirements, pricing, and availability.", href: toTelHref(SITE.phone), cta: `Call ${SITE.phone}` },
+    { n: "03", icon: Sparkles, t: "Enjoy Your Clean Space", d: "Receive your scheduled cleaning service based on the agreed arrangements.", href: "/services", cta: "View services" },
   ];
   return (
     <section className="bg-ivory py-20 sm:py-24" aria-labelledby="how-title">
@@ -48,12 +49,18 @@ export function HowItWorks() {
           <div className="absolute top-10 right-[16%] left-[16%] hidden border-t-2 border-dashed border-leaf/60 md:block" aria-hidden />
           {steps.map((s) => (
             <StaggerItem key={s.n} className="relative text-center">
-              <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-forest text-white shadow-lift ring-8 ring-ivory">
-                <s.icon className="h-8 w-8" strokeWidth={1.6} aria-hidden />
-                <span className="absolute -top-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-leaf font-heading text-xs font-extrabold text-deep">{s.n}</span>
-              </div>
-              <h3 className="mt-6 text-xl font-bold">{s.t}</h3>
-              <p className="mx-auto mt-2 max-w-xs leading-relaxed text-muted">{s.d}</p>
+              {/* Whole step is a link so the button-like circle actually responds to taps. */}
+              <a href={s.href} className="group block rounded-[20px] p-3 transition hover:bg-sage/50">
+                <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-forest text-white shadow-lift ring-8 ring-ivory transition duration-300 group-hover:-translate-y-1 group-hover:bg-emerald group-active:scale-95">
+                  <s.icon className="h-8 w-8" strokeWidth={1.6} aria-hidden />
+                  <span className="absolute -top-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-leaf font-heading text-xs font-extrabold text-deep">{s.n}</span>
+                </div>
+                <h3 className="mt-6 text-xl font-bold">{s.t}</h3>
+                <p className="mx-auto mt-2 max-w-xs leading-relaxed text-muted">{s.d}</p>
+                <span className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-heading font-bold text-emerald">
+                  {s.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </span>
+              </a>
             </StaggerItem>
           ))}
         </Stagger>
