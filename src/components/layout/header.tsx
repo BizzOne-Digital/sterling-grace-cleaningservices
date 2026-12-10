@@ -70,8 +70,8 @@ export function Header({ phone, phoneHref }: { phone: string; phoneHref: string 
       </a>
       <div className={cn("container-x relative flex items-center justify-center gap-6 py-3 transition-[height] duration-300 sm:justify-between sm:py-0", scrolled ? "sm:h-[78px]" : "sm:h-[84px] lg:h-[96px]")}>
         <Link href="/" aria-label="Sterling Grace Cleaning Services, home" className="shrink-0">
-          <Logo stacked className="sm:hidden" />
-          <Logo className="hidden sm:inline-flex" />
+          <Logo stacked priority className="sm:hidden" />
+          <Logo priority className="hidden sm:inline-flex" />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">

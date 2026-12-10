@@ -17,7 +17,7 @@ export default async function PublicLayout({ children }: { children: React.React
     name: settings.businessName,
     url: SITE.url,
     telephone: settings.phone || SITE.phone,
-    logo: `${SITE.url}/images/branding/logo.svg`,
+    logo: `${SITE.url}/images/branding/sterling-grace-logo.png`,
     image: `${SITE.url}/images/hero/hero-team.webp`,
     areaServed: [
       { "@type": "State", name: SERVICE_AREA.state },

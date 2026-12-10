@@ -13,7 +13,7 @@ export function Footer({ settings, services, description }: { settings: PublicSe
       <Wave className="absolute -top-[59px] left-0 h-[60px] w-full text-deep" />
       <div className="container-x grid gap-12 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
         <div>
-          <Logo variant="white" />
+          <Logo variant="white" className="h-16 sm:h-[72px]" />
           <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/75">{description}</p>
           <p className="mt-4 flex gap-2 text-[15px] text-white/85">
             <MapPin className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />

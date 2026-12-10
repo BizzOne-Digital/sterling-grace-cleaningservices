@@ -63,7 +63,7 @@ export function AdminShell({ name, children }: { name: string; children: React.R
     <ToastProvider>
       <div className="flex min-h-dvh bg-[#F4F7F3]">
         <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-deep p-5 lg:flex">
-          <Link href="/admin/dashboard" className="mb-8"><Logo variant="white" className="[&_svg]:h-10 [&_span:first-child]:text-lg" /></Link>
+          <Link href="/admin/dashboard" className="mb-8"><Logo variant="white" className="h-12 sm:h-12" /></Link>
           {nav}
         </aside>
         {open && (
