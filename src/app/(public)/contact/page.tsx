@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CalendarDays, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/shared/page-hero";
 import { ContactForm } from "@/components/contact/contact-form";
+import { ServiceAreas } from "@/components/shared/service-areas";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { Reveal } from "@/components/animations/reveal";
 import { toTelHref } from "@/lib/phone";
@@ -45,6 +46,7 @@ export default async function ContactPage() {
           <Reveal delay={0.1}><ContactForm /></Reveal>
         </div>
       </section>
+      <ServiceAreas />
       <section className="bg-sage/60 py-20">
         <div className="container-x max-w-3xl">
           <Reveal className="mb-10"><SectionHeading eyebrow="FAQ" title="Before You Reach Out" /></Reveal>

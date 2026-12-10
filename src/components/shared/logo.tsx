@@ -21,8 +21,22 @@ export function Monogram({ variant = "green", className }: { variant?: Variant; 
   );
 }
 
-export function Logo({ variant = "green", className, compact = false }: { variant?: Variant; className?: string; compact?: boolean }) {
+export function Logo({ variant = "green", className, compact = false, stacked = false }: { variant?: Variant; className?: string; compact?: boolean; stacked?: boolean }) {
   const c = palette[variant];
+  if (stacked) {
+    // Monogram centered above the name (client-requested mobile layout).
+    return (
+      <span className={cn("inline-flex flex-col items-center text-center", className)}>
+        <Monogram variant={variant} className="h-11 w-auto" />
+        <span className="mt-1 font-serif text-[20px] leading-none font-semibold tracking-[0.06em]" style={{ color: c.text }}>STERLING GRACE</span>
+        <span className="mt-1 flex items-center gap-1.5 font-heading text-[9px] font-semibold tracking-[0.22em]" style={{ color: c.sub }}>
+          <span className="h-px w-3 bg-current" aria-hidden />
+          CLEANING SERVICES
+          <span className="h-px w-3 bg-current" aria-hidden />
+        </span>
+      </span>
+    );
+  }
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <Monogram variant={variant} className="h-12 w-auto shrink-0 sm:h-14" />

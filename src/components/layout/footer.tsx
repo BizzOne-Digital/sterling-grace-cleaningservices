@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalendarDays, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { NAV_LINKS } from "@/config/site";
+import { NAV_LINKS, SERVICE_AREA } from "@/config/site";
 import { Logo } from "@/components/shared/logo";
 import { Wave } from "@/components/shared/icons";
 import { toTelHref } from "@/lib/phone";
@@ -15,6 +15,10 @@ export function Footer({ settings, services, description }: { settings: PublicSe
         <div>
           <Logo variant="white" />
           <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/75">{description}</p>
+          <p className="mt-4 flex gap-2 text-[15px] text-white/85">
+            <MapPin className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
+            <span>Serving {SERVICE_AREA.state}: {SERVICE_AREA.cities.join(", ")}</span>
+          </p>
           {social.length > 0 && (
             <ul className="mt-5 flex flex-wrap gap-3 text-sm">
               {social.map(([k, v]) => (

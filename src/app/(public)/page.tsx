@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/hero";
 import { GalleryGrid } from "@/components/home/gallery-grid";
 import { QuickServiceCards, ServiceImageCards } from "@/components/services/service-cards";
 import { FinalCta, HowItWorks, TrustBanner } from "@/components/shared/sections";
+import { ServiceAreas } from "@/components/shared/service-areas";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { SectionHeading } from "@/components/shared/page-hero";
 import { SafeImage } from "@/components/shared/safe-image";
@@ -136,6 +137,8 @@ export default async function HomePage() {
       </section>
 
       <HowItWorks />
+
+      <ServiceAreas />
 
       {featureSettings.showGallery && gallery.length > 0 && (
         <section className="bg-white py-20 sm:py-24" aria-labelledby="work-title">

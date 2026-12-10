@@ -3,7 +3,7 @@ import { CalendarDays, Phone } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd } from "@/components/shared/json-ld";
-import { SITE } from "@/config/site";
+import { SERVICE_AREA, SITE } from "@/config/site";
 import { toTelHref } from "@/lib/phone";
 import { getPageContent, getServices, getSettings } from "@/services/content";
 
@@ -19,6 +19,10 @@ export default async function PublicLayout({ children }: { children: React.React
     telephone: settings.phone || SITE.phone,
     logo: `${SITE.url}/images/branding/logo.svg`,
     image: `${SITE.url}/images/hero/hero-team.webp`,
+    areaServed: [
+      { "@type": "State", name: SERVICE_AREA.state },
+      ...SERVICE_AREA.cities.map((c) => ({ "@type": "City", name: `${c}, AR` })),
+    ],
   };
   if (settings.email) org.email = settings.email;
   if (settings.address) org.address = settings.address;

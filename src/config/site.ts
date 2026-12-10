@@ -13,6 +13,9 @@ export const SITE = {
   seoTitle: "Sterling Grace Cleaning Services LLC | Residential & Commercial Cleaning",
 };
 
+/** Client-confirmed service areas. */
+export const SERVICE_AREA = { state: "Arkansas", cities: ["Little Rock", "Benton", "Bryant", "Hot Springs"] } as const;
+
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
@@ -134,6 +137,10 @@ export const DEFAULT_FAQS = [
   {
     q: "Do you provide residential and commercial cleaning?",
     a: "Yes. We work with both homeowners and businesses and tailor each service to the property and its needs.",
+  },
+  {
+    q: "What areas do you serve?",
+    a: "We proudly serve the state of Arkansas, including Little Rock, Benton, Bryant, and Hot Springs. Contact us if you are nearby and not sure whether we cover your area.",
   },
   {
     q: "How can I request an appointment?",

@@ -57,9 +57,9 @@ export function Hero(props: {
             {props.description}
           </motion.p>
 
-          <ul className="mt-7 flex flex-wrap gap-y-4">
+          <ul className="mt-7 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-y-4">
             {benefits.map((b, i) => (
-              <motion.li key={b.label[0]} className="flex items-center gap-2.5 border-line pr-5 not-last:mr-5 not-last:border-r" {...up(0.6 + i * 0.08)}>
+              <motion.li key={b.label[0]} className="flex flex-col items-center gap-2 border-line text-center not-last:border-r sm:flex-row sm:gap-2.5 sm:pr-5 sm:text-left sm:not-last:mr-5" {...up(0.6 + i * 0.08)}>
                 <b.icon className="h-7 w-7 shrink-0 text-emerald" strokeWidth={1.6} aria-hidden />
                 <span className="text-sm leading-tight text-ink">{b.label[0]}<br />{b.label[1]}</span>
               </motion.li>

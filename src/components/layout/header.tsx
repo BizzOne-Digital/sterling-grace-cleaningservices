@@ -68,9 +68,10 @@ export function Header({ phone, phoneHref }: { phone: string; phoneHref: string 
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>
-      <div className={cn("container-x flex items-center justify-between gap-6 transition-[height] duration-300", scrolled ? "h-[78px]" : "h-[84px] lg:h-[96px]")}>
+      <div className={cn("container-x relative flex items-center justify-center gap-6 py-3 transition-[height] duration-300 sm:justify-between sm:py-0", scrolled ? "sm:h-[78px]" : "sm:h-[84px] lg:h-[96px]")}>
         <Link href="/" aria-label="Sterling Grace Cleaning Services, home" className="shrink-0">
-          <Logo />
+          <Logo stacked className="sm:hidden" />
+          <Logo className="hidden sm:inline-flex" />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -85,7 +86,7 @@ export function Header({ phone, phoneHref }: { phone: string; phoneHref: string 
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="absolute top-1/2 right-3 flex -translate-y-1/2 items-center gap-2 sm:static sm:translate-y-0">
           <Link href="/booking" className="btn-primary hidden sm:inline-flex">
             <CalendarDays className="h-[18px] w-[18px]" aria-hidden />
             Book Appointment
