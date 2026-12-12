@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FileText } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/shared/page-hero";
 import { ServiceImageCards } from "@/components/services/service-cards";
+import { ServicePackages } from "@/components/services/service-packages";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { FinalCta, HowItWorks } from "@/components/shared/sections";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -48,6 +49,7 @@ export default async function ServicesPage() {
           <ServiceImageCards services={services} showBook />
         </div>
       </section>
+      <div className="bg-sage/60"><ServicePackages /></div>
       <HowItWorks />
       <section className="bg-sage/60 py-20">
         <div className="container-x max-w-3xl">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Stagger, StaggerItem } from "@/components/animations/reveal";
 import { ServiceIcon } from "@/components/shared/icons";
 import { SafeImage } from "@/components/shared/safe-image";
@@ -40,7 +40,18 @@ export function ServiceImageCards({ services, showBook = false }: { services: Se
             </div>
             <div className="flex flex-1 flex-col p-6 pt-10">
               <h3 className="text-xl font-bold">{s.title}</h3>
-              <p className="mt-2.5 flex-1 leading-relaxed text-muted">{s.shortDescription}</p>
+              <p className="mt-2.5 leading-relaxed text-muted">{s.shortDescription}</p>
+              {s.features.length > 0 && (
+                <ul className="mt-4 space-y-2" aria-label={`${s.title} includes`}>
+                  {s.features.slice(0, 4).map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-[15px] font-medium text-ink">
+                      <CheckCircle2 className="mt-0.5 h-[18px] w-[18px] shrink-0 text-emerald" aria-hidden />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="flex-1" />
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Link href={`/services/${s.slug}`} className="inline-flex min-h-11 items-center gap-1.5 font-heading font-bold text-emerald" aria-label={`Learn more about ${s.title}`}>
                   Learn More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />

@@ -164,8 +164,8 @@ export const DEFAULT_FAQS = [
 export const DEFAULT_CONTENT = {
   home: {
     heroEyebrow: "Professional Cleaning Services",
-    heroHeadingLine1: "Professional Services",
-    heroHeadingLine2: "Guaranteed",
+    heroHeadingLine1: "Premium Cleaning",
+    heroHeadingLine2: "You Can Trust",
     heroDescription:
       "Sterling Grace Cleaning Services delivers professional cleaning for homes and businesses. Experience a cleaner, fresher, and more welcoming space with care tailored to your needs.",
     heroImage: IMG.heroDesktop,

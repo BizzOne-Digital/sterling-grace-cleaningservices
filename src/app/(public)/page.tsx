@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, HeartHandshake, ScanSearch, Shirt, SlidersHor
 import { Hero } from "@/components/home/hero";
 import { GalleryGrid } from "@/components/home/gallery-grid";
 import { QuickServiceCards, ServiceImageCards } from "@/components/services/service-cards";
+import { ServicePackages } from "@/components/services/service-packages";
 import { FinalCta, HowItWorks, TrustBanner } from "@/components/shared/sections";
 import { ServiceAreas } from "@/components/shared/service-areas";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
@@ -101,6 +102,8 @@ export default async function HomePage() {
           <ServiceImageCards services={services} />
         </div>
       </section>
+
+      <ServicePackages />
 
       {/* Why choose */}
       <section className="py-20 sm:py-28" aria-labelledby="why-title">
