@@ -34,12 +34,12 @@ export function Hero(props: {
 
       <div className="container-x relative grid lg:min-h-[640px] lg:grid-cols-[minmax(0,700px)_1fr] lg:items-center">
         <div className="relative z-10 pt-10 pb-10 sm:pt-14 lg:pt-6 lg:pb-28">
-          <motion.p className="eyebrow" {...up(0.05)}>{props.eyebrow}</motion.p>
-          <h1 id="hero-title" className="mt-5 font-heading leading-[1.02] font-extrabold tracking-[-0.03em]">
+          <div className="text-center"><motion.p className="eyebrow" {...up(0.05)}>{props.eyebrow}</motion.p></div>
+          <h1 id="hero-title" className="mt-5 text-center font-heading leading-[1.02] font-extrabold tracking-[-0.03em]">
             <motion.span className="block text-[clamp(2.3rem,5.2vw,4.4rem)] text-forest lg:whitespace-nowrap" {...up(0.15)}>{props.line1}</motion.span>
             <motion.span className="relative inline-block pb-3 text-[clamp(2.9rem,7.6vw,5.6rem)] text-emerald italic" {...up(0.35)}>
               {props.line2}
-              <svg viewBox="0 0 360 24" className="absolute -bottom-1 left-0 h-4 w-[92%] text-emerald" aria-hidden preserveAspectRatio="none">
+              <svg viewBox="0 0 360 24" className="absolute -bottom-1 left-[4%] h-4 w-[92%] text-emerald" aria-hidden preserveAspectRatio="none">
                 <motion.path
                   d="M4 16 C 90 6, 220 2, 356 7"
                   stroke="currentColor"
@@ -53,11 +53,11 @@ export function Hero(props: {
               </svg>
             </motion.span>
           </h1>
-          <motion.p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-ink/85 sm:text-lg" {...up(0.5)}>
+          <motion.p className="mx-auto mt-6 max-w-[560px] text-center text-[17px] leading-relaxed text-ink/85 sm:text-lg" {...up(0.5)}>
             {props.description}
           </motion.p>
 
-          <ul className="mt-7 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-y-4">
+          <ul className="mt-7 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-y-4">
             {benefits.map((b, i) => (
               <motion.li key={b.label[0]} className="flex flex-col items-center gap-2 border-line text-center not-last:border-r sm:flex-row sm:gap-2.5 sm:pr-5 sm:text-left sm:not-last:mr-5" {...up(0.6 + i * 0.08)}>
                 <b.icon className="h-7 w-7 shrink-0 text-emerald" strokeWidth={1.6} aria-hidden />
@@ -66,7 +66,7 @@ export function Hero(props: {
             ))}
           </ul>
 
-          <motion.div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" {...up(0.85)}>
+          <motion.div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center" {...up(0.85)}>
             <Link href="/booking" className="btn-primary group">
               <CalendarDays className="h-5 w-5" aria-hidden />
               {props.primaryCta}
