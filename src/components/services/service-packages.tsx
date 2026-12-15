@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Gem, House, Leaf, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Gem, House, ShieldCheck, Sparkles } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
 
 /** Residential cleaning packages, based on the client's printed service sheet. */
@@ -45,7 +45,7 @@ const VALUES = [
   { icon: ShieldCheck, label: "Reliable Service" },
   { icon: Gem, label: "Attention to Detail" },
   { icon: House, label: "Respect for Your Home" },
-  { icon: Leaf, label: "Eco-Friendly Products" },
+  { icon: Sparkles, label: "Thorough Disinfection" },
 ];
 
 export function ServicePackages() {
